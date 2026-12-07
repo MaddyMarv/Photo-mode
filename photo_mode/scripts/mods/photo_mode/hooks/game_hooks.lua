@@ -185,14 +185,6 @@ mod:hook("OutlineSystem", "update", function(func, self, context, dt, t)
 	return func(self, context, dt, t)
 end)
 
-mod:hook("OutlineSystem", "_show_outline", function(func, self, unit, extension)
-	if mod:is_enabled() and mod._hide_outlines then
-		return
-	end
-
-	return func(self, unit, extension)
-end)
-
 mod:hook("OutlineSystem", "_cinematic_active", function(func, self)
 	if mod:is_enabled() and mod._hide_outlines then
 		return true
