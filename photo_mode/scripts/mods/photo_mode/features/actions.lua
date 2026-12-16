@@ -40,11 +40,11 @@ local function _guard_hotkeys_while_typing()
 		"load_profile_",
 	}
 	for name, fn in pairs(mod) do
-		if type(fn) == "function" and type(name) == "string" and name ~= "toggle_photo_menu" then
+		if type(fn) == "function" and type(name) == "string" then
 			for i = 1, #prefixes do
 				if string.sub(name, 1, #prefixes[i]) == prefixes[i] then
 					mod[name] = function(...)
-						if mod._typing then
+						if mod._typing or (Managers.ui and Managers.ui:chat_using_input()) then
 							return
 						end
 						return fn(...)
