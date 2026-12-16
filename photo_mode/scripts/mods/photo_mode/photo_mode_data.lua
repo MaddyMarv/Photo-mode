@@ -593,6 +593,14 @@ return {
 						decimals_number = 0,
 						step_size_value = 5,
 					},
+					{
+						setting_id = "scene_exposure",
+						type = "numeric",
+						default_value = 100,
+						range = { 0, 200 },
+						decimals_number = 0,
+						step_size_value = 1,
+					},
 				},
 			},
 			{

@@ -50,8 +50,15 @@ mod._blackout_active = false
 mod._extinguished_units = {}
 mod._player_light_off = mod:get("player_light") == false
 mod._player_light_saved = nil
+local function _get_exposure_offset()
+	local percent = mod:get("scene_exposure") or 100
+	return percent > 0 and math.log(percent / 100) / math.log(2) or -11
+end
+
 mod._ambient_light = mod:get("ambient_light") or 100
 mod._ambient_was_applied = false
+mod._exposure = _get_exposure_offset()
+mod._exposure_was_applied = false
 
 mod._fov_offset = mod:get("camera_fov_offset") or 0
 mod._lock_fov = mod:get("lock_fov") or false
@@ -651,6 +658,8 @@ mod.on_setting_changed = function(setting_id)
 		end
 	elseif setting_id == "ambient_light" then
 		mod._ambient_light = mod:get("ambient_light") or 100
+	elseif setting_id == "scene_exposure" then
+		mod._exposure = _get_exposure_offset()
 	elseif setting_id == "map_lights" or setting_id == "blackout_active" then
 		local lights_on = mod:get("map_lights") ~= false
 		local should_be_blackout = not lights_on
@@ -672,6 +681,7 @@ mod.on_setting_changed = function(setting_id)
 		or setting_id == "light_color"
 		or setting_id == "light_type"
 		or setting_id == "cast_shadows"
+		or setting_id == "scene_exposure"
 	then
 		mod.update_all_lights()
 	end

@@ -136,6 +136,8 @@ mod.reset_tab_lighting = function(silent)
 	mod:set("blackout_active", false)
 	mod:set("ambient_light", 100)
 	mod._ambient_light = 100
+	mod:set("scene_exposure", 100)
+	mod._exposure = 0
 	mod:set("light_type", "spot")
 	mod:set("cast_shadows", true)
 	mod:set("light_intensity", 100)

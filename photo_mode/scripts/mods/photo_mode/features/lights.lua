@@ -53,7 +53,7 @@ local function _apply_light_settings(light_obj, settings)
 	Light.set_falloff_start(light_obj, falloff_start)
 	Light.set_falloff_end(light_obj, radius)
 	Light.set_volumetric_intensity(light_obj, 0.3)
-	Light.set_intensity(light_obj, intensity)
+	Light.set_intensity(light_obj, intensity * math.pow(2, -mod._exposure))
 	Light.set_casts_shadows(light_obj, cast_shadows)
 
 	if light_type == "spot" then

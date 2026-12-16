@@ -25,6 +25,7 @@ local PROFILE_KEYS = {
 	{ "spot_angle", 45 },
 	{ "cast_shadows", true },
 	{ "ambient_light", 100 },
+	{ "scene_exposure", 100 },
 	{ "slomo_scale", 0.10 },
 	{ "dolly_duration", 8.0 },
 	{ "dolly_time_inbetween", 2.0 },

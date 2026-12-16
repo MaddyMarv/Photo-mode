@@ -534,7 +534,7 @@ return {
 		en = "If lights cast shadows.",
 	},
 	map_lighting_settings = {
-		en = "Map Lights & Ambient",
+		en = "Map Lights & Exposure",
 	},
 	map_lights = {
 		en = "Map Lights",
@@ -565,6 +565,12 @@ return {
 	},
 	ambient_light_description = {
 		en = "Adjust sky and sun light.",
+	},
+	scene_exposure = {
+		en = "Scene Exposure",
+	},
+	scene_exposure_description = {
+		en = "Adjust the brightness of everything, including glowing materials.",
 	},
 	msg_blackout_on = {
 		en = "Map Lights: Off",

@@ -15,7 +15,7 @@ M.TAB_HEIGHTS = {
 	time_hud = 370 + M.PROFILE_EXTRA_HEIGHT + 12,
 	camera = 629 + M.PROFILE_EXTRA_HEIGHT,
 	rigs = 385 + M.PROFILE_EXTRA_HEIGHT,
-	lighting = 660 + M.PROFILE_EXTRA_HEIGHT,
+	lighting = 700 + M.PROFILE_EXTRA_HEIGHT,
 }
 M.RIGS_SUB_HEIGHTS = {
 	dolly = 385 + M.PROFILE_EXTRA_HEIGHT,
@@ -827,7 +827,7 @@ local function _build_lighting_tab(ctx, cx_start, cy_start, w)
 	)
 	y = y + 42
 
-	_section_header(ctx.items, "MAP LIGHTS & AMBIENT", cx_start, y, w)
+	_section_header(ctx.items, "MAP LIGHTS & EXPOSURE", cx_start, y, w)
 	y = y + 24
 
 	local map_half_w = math.floor((w - 10) / 2)
@@ -885,6 +885,30 @@ local function _build_lighting_tab(ctx, cx_start, cy_start, w)
 	)
 	_button(ctx, "reset_ambient", "Reset", cx_start + w - reset_w, y + 14, reset_w, 20, false, function()
 		mod:set("ambient_light", 100, true)
+	end)
+	y = y + 40
+
+	local exposure_val = mod:get("scene_exposure") or 100
+	_slider(
+		ctx,
+		"scene_exposure",
+		"Scene Exposure",
+		string.format("%d%%", exposure_val),
+		cx_start,
+		y,
+		w - reset_w - 10,
+		28,
+		0,
+		200,
+		exposure_val,
+		1,
+		0,
+		function(v)
+			mod:set("scene_exposure", v, true)
+		end
+	)
+	_button(ctx, "reset_exposure", "Reset", cx_start + w - reset_w, y + 14, reset_w, 20, false, function()
+		mod:set("scene_exposure", 100, true)
 	end)
 	y = y + 40
 

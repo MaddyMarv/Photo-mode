@@ -260,13 +260,14 @@ mod:hook_safe(
 		end
 
 		if not mod:is_enabled() then
-			if mod._dof_was_applied or mod._ambient_was_applied then
+			if mod._dof_was_applied or mod._ambient_was_applied or mod._exposure_was_applied then
 				if mod._dof_was_applied then
 					ShadingEnvironment.set_scalar(shading_env, "dof_enabled", 0)
 				end
 				ShadingEnvironment.apply(shading_env)
 				mod._dof_was_applied = false
 				mod._ambient_was_applied = false
+				mod._exposure_was_applied = false
 			end
 			return
 		end
@@ -286,6 +287,17 @@ mod:hook_safe(
 			need_apply = true
 		elseif mod._ambient_was_applied then
 			mod._ambient_was_applied = false
+			need_apply = true
+		end
+
+		local exposure = mod._exposure
+		if exposure ~= 0 then
+			local current = ShadingEnvironment.scalar(shading_env, "exposure_compensation")
+			ShadingEnvironment.set_scalar(shading_env, "exposure_compensation", current + exposure)
+			mod._exposure_was_applied = true
+			need_apply = true
+		elseif mod._exposure_was_applied then
+			mod._exposure_was_applied = false
 			need_apply = true
 		end
 
