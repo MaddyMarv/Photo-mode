@@ -128,9 +128,14 @@ mod.reset_tab_lighting = function(silent)
 		mod._blackout_active = false
 	end
 
+	if mod._player_light_off then
+		mod.set_player_light(true)
+	end
+
 	mod:set("map_lights", true)
 	mod:set("blackout_active", false)
-	mod:set("exposure_compensation", 0)
+	mod:set("ambient_light", 100)
+	mod._ambient_light = 100
 	mod:set("light_type", "spot")
 	mod:set("cast_shadows", true)
 	mod:set("light_intensity", 100)

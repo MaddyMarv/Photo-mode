@@ -105,10 +105,12 @@ To do:
 - Spotlight Angle
 - Cast Shadows
 
-*Map Lights & Exposure*
+*Map Lights & Ambient*
 - Map Lights
 - Toggle Map Lights (Hotkey)
-- Scene Exposure
+- Player Light
+- Toggle Player Light (Hotkey)
+- Ambient Light
 
 **Camera Rigs**
 

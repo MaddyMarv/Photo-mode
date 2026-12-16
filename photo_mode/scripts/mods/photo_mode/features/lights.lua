@@ -6,6 +6,7 @@ local LightControllerUtilities = require("core/scripts/common/light_controller_u
 local _destroy_lantern_unit = Shared._destroy_lantern_unit
 local _get_camera_transform = Shared._get_camera_transform
 local _get_level_world = Shared._get_level_world
+local _get_local_player = Shared._get_local_player
 
 local function _get_current_light_settings()
 	local color_raw = mod:get("light_color") or { 255, 255, 245, 220 }
@@ -52,9 +53,7 @@ local function _apply_light_settings(light_obj, settings)
 	Light.set_falloff_start(light_obj, falloff_start)
 	Light.set_falloff_end(light_obj, radius)
 	Light.set_volumetric_intensity(light_obj, 0.3)
-	local exp_offset = math.clamp(mod:get("exposure_compensation") or 0.0, -11.0, 3.0)
-	local effective_intensity = intensity * math.pow(2, -exp_offset)
-	Light.set_intensity(light_obj, effective_intensity)
+	Light.set_intensity(light_obj, intensity)
 	Light.set_casts_shadows(light_obj, cast_shadows)
 
 	if light_type == "spot" then
@@ -258,6 +257,64 @@ mod.toggle_map_lights = function()
 end
 mod.toggle_blackout = mod.toggle_map_lights
 mod.toggle_blackout_zone = mod.toggle_map_lights
+
+mod._darken_player_light = function()
+	local player = _get_local_player()
+	local player_unit = player and player.player_unit
+	local first_person = player_unit and ScriptUnit.has_extension(player_unit, "first_person_system")
+	local unit = first_person and first_person:first_person_unit()
+	local saved = mod._player_light_saved
+
+	if not unit or not Unit.alive(unit) then
+		return
+	end
+
+	if saved and saved.unit == unit then
+		for i = 1, #saved.intensities do
+			Light.set_intensity(Unit.light(unit, i), 0)
+		end
+		return
+	end
+
+	local intensities = {}
+	for i = 1, Unit.num_lights(unit) do
+		local light = Unit.light(unit, i)
+		intensities[i] = Light.intensity(light)
+		Light.set_intensity(light, 0)
+	end
+	mod._player_light_saved = { unit = unit, intensities = intensities }
+end
+
+mod._restore_player_light = function()
+	local saved = mod._player_light_saved
+	if saved and Unit.alive(saved.unit) then
+		for i = 1, #saved.intensities do
+			Light.set_intensity(Unit.light(saved.unit, i), saved.intensities[i])
+		end
+	end
+	mod._player_light_saved = nil
+end
+
+mod.set_player_light = function(enabled)
+	if not mod:is_enabled() then
+		return
+	end
+
+	mod._player_light_off = not enabled
+	mod:set("player_light", enabled)
+
+	if enabled then
+		mod._restore_player_light()
+	end
+
+	if not mod._silent_reset then
+		mod:echo(mod:localize(enabled and "msg_player_light_on" or "msg_player_light_off"))
+	end
+end
+
+mod.toggle_player_light = function()
+	mod:set("player_light", mod:get("player_light") == false, true)
+end
 
 mod.delete_selected_light = function()
 	if not mod:is_enabled() then

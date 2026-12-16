@@ -534,7 +534,7 @@ return {
 		en = "If lights cast shadows.",
 	},
 	map_lighting_settings = {
-		en = "Map Lights & Exposure",
+		en = "Map Lights & Ambient",
 	},
 	map_lights = {
 		en = "Map Lights",
@@ -548,17 +548,35 @@ return {
 	toggle_map_lights_description = {
 		en = "Hotkey to turn map light fixtures on or off.",
 	},
-	exposure_compensation = {
-		en = "Scene Exposure",
+	player_light = {
+		en = "Player Light",
 	},
-	exposure_compensation_description = {
-		en = "Adjust ambient scene brightness.",
+	player_light_description = {
+		en = "Turn the light around your character on or off.",
+	},
+	toggle_player_light = {
+		en = "Toggle Player Light",
+	},
+	toggle_player_light_description = {
+		en = "Hotkey to turn the light around your character on or off.",
+	},
+	ambient_light = {
+		en = "Ambient Light",
+	},
+	ambient_light_description = {
+		en = "Adjust sky and sun light.",
 	},
 	msg_blackout_on = {
 		en = "Map Lights: Off",
 	},
 	msg_blackout_off = {
 		en = "Map Lights: On",
+	},
+	msg_player_light_on = {
+		en = "Player Light: On",
+	},
+	msg_player_light_off = {
+		en = "Player Light: Off",
 	},
 	msg_light_placed = {
 		en = "Light Placed",

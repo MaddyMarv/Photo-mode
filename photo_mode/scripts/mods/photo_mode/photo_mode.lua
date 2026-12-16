@@ -48,7 +48,10 @@ mod._lantern_active = mod:get("lantern_active") or false
 mod._lantern_unit = nil
 mod._blackout_active = false
 mod._extinguished_units = {}
-mod._exposure_was_applied = false
+mod._player_light_off = mod:get("player_light") == false
+mod._player_light_saved = nil
+mod._ambient_light = mod:get("ambient_light") or 100
+mod._ambient_was_applied = false
 
 mod._fov_offset = mod:get("camera_fov_offset") or 0
 mod._lock_fov = mod:get("lock_fov") or false
@@ -137,6 +140,10 @@ mod.update = function(dt)
 	elseif mod._arms_pending and mod:is_enabled() and mod._set_arms_visibility(false) then
 		mod._arms_hidden = true
 		mod._arms_pending = false
+	end
+
+	if mod._player_light_off and mod:is_enabled() then
+		mod._darken_player_light()
 	end
 
 	if mod._step_frames_remaining and mod._step_frames_remaining > 0 then
@@ -637,6 +644,13 @@ mod.on_setting_changed = function(setting_id)
 		end
 	elseif setting_id == "free_flight_move_speed" then
 		mod._move_speed = mod:get("free_flight_move_speed") or 1.0
+	elseif setting_id == "player_light" then
+		local val = mod:get("player_light") ~= false
+		if val == mod._player_light_off then
+			mod.set_player_light(val)
+		end
+	elseif setting_id == "ambient_light" then
+		mod._ambient_light = mod:get("ambient_light") or 100
 	elseif setting_id == "map_lights" or setting_id == "blackout_active" then
 		local lights_on = mod:get("map_lights") ~= false
 		local should_be_blackout = not lights_on
@@ -658,7 +672,6 @@ mod.on_setting_changed = function(setting_id)
 		or setting_id == "light_color"
 		or setting_id == "light_type"
 		or setting_id == "cast_shadows"
-		or setting_id == "exposure_compensation"
 	then
 		mod.update_all_lights()
 	end

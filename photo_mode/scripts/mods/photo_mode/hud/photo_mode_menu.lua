@@ -827,9 +827,10 @@ local function _build_lighting_tab(ctx, cx_start, cy_start, w)
 	)
 	y = y + 42
 
-	_section_header(ctx.items, "MAP LIGHTS & EXPOSURE", cx_start, y, w)
+	_section_header(ctx.items, "MAP LIGHTS & AMBIENT", cx_start, y, w)
 	y = y + 24
 
+	local map_half_w = math.floor((w - 10) / 2)
 	local map_lights_on = not mod._blackout_active
 	_button(
 		ctx,
@@ -837,44 +838,53 @@ local function _build_lighting_tab(ctx, cx_start, cy_start, w)
 		map_lights_on and "Map Lights: ON" or "Map Lights: OFF",
 		cx_start,
 		y,
-		w,
+		map_half_w,
 		30,
 		map_lights_on,
 		function()
 			mod.toggle_map_lights()
 		end
 	)
+
+	local player_light_on = not mod._player_light_off
+	_button(
+		ctx,
+		"toggle_player_light",
+		player_light_on and "Player Light: ON" or "Player Light: OFF",
+		cx_start + map_half_w + 10,
+		y,
+		map_half_w,
+		30,
+		player_light_on,
+		function()
+			mod.toggle_player_light()
+		end
+	)
 	y = y + 36
 
-	local exp_val = mod:get("exposure_compensation") or 0.0
-	local exp_str = string.format("%+.1f EV", exp_val)
+	local ambient_val = mod:get("ambient_light") or 100
+	local ambient_str = string.format("%d%%", ambient_val)
 	local reset_w = 64
 	_slider(
 		ctx,
-		"exposure_compensation",
-		"Scene Exposure",
-		exp_str,
+		"ambient_light",
+		"Ambient Light",
+		ambient_str,
 		cx_start,
 		y,
 		w - reset_w - 10,
 		28,
-		-11.0,
-		3.0,
-		exp_val,
-		0.5,
-		1,
+		0,
+		200,
+		ambient_val,
+		5,
+		0,
 		function(v)
-			mod:set("exposure_compensation", v, true)
-			if mod.update_all_lights then
-				mod.update_all_lights()
-			end
+			mod:set("ambient_light", v, true)
 		end
 	)
-	_button(ctx, "reset_exposure", "Reset", cx_start + w - reset_w, y + 14, reset_w, 20, false, function()
-		mod:set("exposure_compensation", 0.0, true)
-		if mod.update_all_lights then
-			mod.update_all_lights()
-		end
+	_button(ctx, "reset_ambient", "Reset", cx_start + w - reset_w, y + 14, reset_w, 20, false, function()
+		mod:set("ambient_light", 100, true)
 	end)
 	y = y + 40
 

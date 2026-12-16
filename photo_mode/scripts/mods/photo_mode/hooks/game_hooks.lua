@@ -260,24 +260,32 @@ mod:hook_safe(
 		end
 
 		if not mod:is_enabled() then
-			if mod._dof_was_applied then
-				ShadingEnvironment.set_scalar(shading_env, "dof_enabled", 0)
+			if mod._dof_was_applied or mod._ambient_was_applied then
+				if mod._dof_was_applied then
+					ShadingEnvironment.set_scalar(shading_env, "dof_enabled", 0)
+				end
 				ShadingEnvironment.apply(shading_env)
 				mod._dof_was_applied = false
+				mod._ambient_was_applied = false
 			end
 			return
 		end
 
-		local exposure_offset = math.clamp(mod:get("exposure_compensation") or 0.0, -11.0, 3.0)
+		local ambient_light = mod._ambient_light
 		local need_apply = false
 
-		if exposure_offset and exposure_offset ~= 0.0 then
-			local cur_exp = ShadingEnvironment.scalar(shading_env, "exposure_compensation") or 0
-			ShadingEnvironment.set_scalar(shading_env, "exposure_compensation", cur_exp + exposure_offset)
-			mod._exposure_was_applied = true
+		if ambient_light ~= 100 then
+			local scale = ambient_light / 100
+			local ambient_enabled = ShadingEnvironment.scalar(shading_env, "ambient_enabled")
+			local skydome_intensity = ShadingEnvironment.scalar(shading_env, "skydome_intensity")
+			local sun_intensity = ShadingEnvironment.scalar(shading_env, "sun_intensity")
+			ShadingEnvironment.set_scalar(shading_env, "ambient_enabled", ambient_enabled * scale)
+			ShadingEnvironment.set_scalar(shading_env, "skydome_intensity", skydome_intensity * scale)
+			ShadingEnvironment.set_scalar(shading_env, "sun_intensity", sun_intensity * scale)
+			mod._ambient_was_applied = true
 			need_apply = true
-		elseif mod._exposure_was_applied then
-			mod._exposure_was_applied = false
+		elseif mod._ambient_was_applied then
+			mod._ambient_was_applied = false
 			need_apply = true
 		end
 

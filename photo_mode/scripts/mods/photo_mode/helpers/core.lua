@@ -475,6 +475,9 @@ local function _cleanup_all(keep_orbit)
 	table.clear(mod._extinguished_units)
 	mod:set("map_lights", true, true)
 	mod:set("blackout_active", false, true)
+	mod._restore_player_light()
+	mod._player_light_off = false
+	mod:set("player_light", true)
 
 	mod._silent_clear = true
 	mod.clear_lights()
